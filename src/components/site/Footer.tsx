@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import logoAsset from "@/assets/core-ai-advisers-logo.png.asset.json";
+import logoUrl from "@/assets/core-ai-advisers-logo.png";
 
 const columns = [
   {
@@ -17,7 +17,7 @@ export function Footer() {
         <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
             <img
-              src={logoAsset.url}
+              src={logoUrl}
               alt="Core AI Advisers"
               className="h-12 w-auto object-contain object-left"
             />

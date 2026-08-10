@@ -2,7 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronDown, Menu } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import logoAsset from "@/assets/core-ai-advisers-logo.png.asset.json";
+import logoUrl from "@/assets/core-ai-advisers-logo.png";
 
 const nav = [
   { label: "Services", dropdown: true },
@@ -18,7 +18,7 @@ export function Header() {
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
         <Link to="/" className="flex items-center">
           <img
-            src={logoAsset.url}
+            src={logoUrl}
             alt="Core AI Advisers"
             className="h-10 w-auto object-contain"
           />
