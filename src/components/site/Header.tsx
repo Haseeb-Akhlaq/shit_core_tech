@@ -1,8 +1,11 @@
-import { Link } from "@tanstack/react-router";
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
 import { ChevronDown, Menu } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import logoUrl from "@/assets/core-ai-advisers-logo.png";
+import logo from "@/assets/shift-core-tech-logo.png";
 
 const nav = [
   { label: "Services", dropdown: true },
@@ -16,12 +19,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/70 bg-background/85 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
-        <Link to="/" className="flex items-center">
-          <img
-            src={logoUrl}
-            alt="Core AI Advisers"
-            className="h-10 w-auto object-contain"
-          />
+        <Link href="/" className="flex items-center">
+          <Image src={logo} alt="Shift Core Tech" priority className="h-10 w-auto object-contain" />
         </Link>
 
         <nav className="hidden items-center gap-7 md:flex">
@@ -40,11 +39,7 @@ export function Header() {
           <Button size="sm" className="hidden rounded-md sm:inline-flex">
             Book a Call
           </Button>
-          <button
-            className="md:hidden"
-            aria-label="Open menu"
-            onClick={() => setOpen((v) => !v)}
-          >
+          <button className="md:hidden" aria-label="Open menu" onClick={() => setOpen((v) => !v)}>
             <Menu className="size-5" />
           </button>
         </div>

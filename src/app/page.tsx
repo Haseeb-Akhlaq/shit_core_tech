@@ -1,41 +1,29 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import type { Metadata } from "next";
+import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
 
+import { AuditForm } from "@/components/site/AuditForm";
 import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 
 import heroStack from "@/assets/hero-stack.jpg";
 import case1 from "@/assets/case-1.jpg";
 import case2 from "@/assets/case-2.jpg";
 import case3 from "@/assets/case-3.jpg";
 
-export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "Core AI Advisers — Revenue Systems, Implemented Right" },
-      {
-        name: "description",
-        content:
-          "CRM setup, manual work automation, and systems integration for growing teams. Live in weeks, not months.",
-      },
-      {
-        property: "og:title",
-        content: "Core AI Advisers — Revenue Systems, Implemented Right",
-      },
-      {
-        property: "og:description",
-        content:
-          "We fix broken revenue systems: implementation, automation, and integration without the mess, delays, or rework.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: Index,
-});
+export const metadata: Metadata = {
+  title: "Core AI Advisers — Revenue Systems, Implemented Right",
+  description:
+    "CRM setup, manual work automation, and systems integration for growing teams. Live in weeks, not months.",
+  openGraph: {
+    title: "Core AI Advisers — Revenue Systems, Implemented Right",
+    description:
+      "We fix broken revenue systems: implementation, automation, and integration without the mess, delays, or rework.",
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
+};
 
 const logos = ["Qwilr", "aircall", "HubSpot", "glean", "Claude", "CLOSEBOT"];
 
@@ -98,10 +86,7 @@ const process = [
   },
 ];
 
-function Index() {
-  const [email, setEmail] = useState("");
-  const [sent, setSent] = useState(false);
-
+export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
@@ -119,8 +104,8 @@ function Index() {
                 <span className="text-primary">Implemented right.</span>
               </h1>
               <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
-                We help growing teams replace spreadsheets, manual work, and siloed tools
-                with systems that create visibility, speed, and control.
+                We help growing teams replace spreadsheets, manual work, and siloed tools with
+                systems that create visibility, speed, and control.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Button size="lg" className="rounded-md">
@@ -132,12 +117,12 @@ function Index() {
               </div>
             </div>
             <div className="relative">
-              <img
+              <Image
                 src={heroStack}
                 alt="Exploded view of layered revenue system components"
-                width={1264}
-                height={1008}
-                className="w-full max-w-xl mix-blend-multiply"
+                priority
+                sizes="(min-width: 1024px) 576px, 100vw"
+                className="h-auto w-full max-w-xl mix-blend-multiply"
               />
             </div>
           </div>
@@ -164,30 +149,7 @@ function Index() {
             <h2 className="text-4xl font-semibold sm:text-5xl">
               Get a free <span className="text-primary">system audit</span>
             </h2>
-            <form
-              className="mx-auto mt-8 flex max-w-md flex-col gap-3 sm:flex-row"
-              onSubmit={(e) => {
-                e.preventDefault();
-                if (email) setSent(true);
-              }}
-            >
-              <Input
-                type="email"
-                required
-                placeholder="jane@finance.com"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="h-11 bg-card"
-              />
-              <Button type="submit" className="h-11 rounded-md px-6">
-                {sent ? "Sent" : "Submit"}
-              </Button>
-            </form>
-            <p className="mt-4 text-sm text-muted-foreground">
-              {sent
-                ? "Thanks — your implementation plan is on its way."
-                : "Enter your email to get a free HubSpot implementation plan"}
-            </p>
+            <AuditForm />
           </div>
         </section>
 
@@ -199,8 +161,7 @@ function Index() {
               We fix broken revenue systems.
             </h2>
             <p className="mt-4 max-w-lg text-muted-foreground">
-              Implementation, automation, and integration — without the mess, delays, or
-              rework.
+              Implementation, automation, and integration — without the mess, delays, or rework.
             </p>
 
             <div className="mt-14 grid gap-6 lg:grid-cols-3">
@@ -221,9 +182,7 @@ function Index() {
                     ))}
                   </div>
                   <h3 className="text-xl font-semibold">{s.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {s.copy}
-                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.copy}</p>
                 </article>
               ))}
             </div>
@@ -235,9 +194,7 @@ function Index() {
           <div className="mx-auto max-w-7xl px-6 py-24">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <p className="text-sm uppercase tracking-widest text-primary">
-                  Case Studies
-                </p>
+                <p className="text-sm uppercase tracking-widest text-primary">Case Studies</p>
                 <h2 className="mt-4 max-w-xl text-4xl font-semibold sm:text-5xl">
                   45+ ambitious companies became efficient
                 </h2>
@@ -250,8 +207,8 @@ function Index() {
               </a>
             </div>
             <p className="mt-4 max-w-xl text-muted-foreground">
-              We implemented systems that teams actually use — with measurable impact on
-              revenue and time.
+              We implemented systems that teams actually use — with measurable impact on revenue and
+              time.
             </p>
 
             <div className="mt-14 grid gap-6 md:grid-cols-3">
@@ -261,14 +218,15 @@ function Index() {
                   href="#"
                   className="group overflow-hidden rounded-xl border border-border bg-card"
                 >
-                  <img
-                    src={c.img}
-                    alt={c.title}
-                    loading="lazy"
-                    width={702}
-                    height={600}
-                    className="aspect-[7/6] w-full object-cover"
-                  />
+                  <div className="relative aspect-[7/6] w-full">
+                    <Image
+                      src={c.img}
+                      alt={c.title}
+                      fill
+                      sizes="(min-width: 768px) 33vw, 100vw"
+                      className="object-cover"
+                    />
+                  </div>
                   <div className="p-6">
                     <h3 className="text-base font-semibold leading-snug">{c.title}</h3>
                     <span className="mt-4 inline-flex items-center gap-1.5 text-sm text-primary">
@@ -290,8 +248,7 @@ function Index() {
               What happens when your systems are implemented properly
             </h2>
             <p className="mt-4 max-w-lg text-muted-foreground">
-              Clear ownership, less manual work, and systems that don&apos;t fall apart as
-              you grow.
+              Clear ownership, less manual work, and systems that don&apos;t fall apart as you grow.
             </p>
 
             <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
@@ -326,9 +283,7 @@ function Index() {
                 <div key={p.step} className="rounded-xl border border-border bg-card p-8">
                   <span className="text-sm font-semibold text-primary">{p.step}</span>
                   <h3 className="mt-4 text-xl font-semibold">{p.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                    {p.copy}
-                  </p>
+                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.copy}</p>
                 </div>
               ))}
             </div>
@@ -340,9 +295,8 @@ function Index() {
           <div className="mx-auto max-w-4xl px-6 py-24 text-center">
             <blockquote className="text-xl font-medium leading-relaxed sm:text-2xl">
               &ldquo;What stood out about Core AI Advisers was that they understood immigration law
-              isn&apos;t like other industries. They didn&apos;t just configure HubSpot —
-              they built something that reflects how our sales process actually
-              works.&rdquo;
+              isn&apos;t like other industries. They didn&apos;t just configure HubSpot — they built
+              something that reflects how our sales process actually works.&rdquo;
             </blockquote>
             <p className="mt-8 font-semibold">Rebecca Spoor</p>
             <p className="text-sm text-muted-foreground">
@@ -367,13 +321,11 @@ function Index() {
                 Book a Strategy Call
               </Button>
             </div>
-            <img
+            <Image
               src={heroStack}
               alt="Layered system components"
-              loading="lazy"
-              width={1264}
-              height={1008}
-              className="w-full max-w-md justify-self-end mix-blend-multiply"
+              sizes="(min-width: 1024px) 448px, 100vw"
+              className="h-auto w-full max-w-md justify-self-end mix-blend-multiply"
             />
           </div>
         </section>

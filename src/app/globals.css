@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
-@source "../src";
+/* Relative to this file: <root>/src/app/../../src -> <root>/src */
+@source "../../src";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
@@ -148,7 +149,8 @@
 
 @theme inline {
   --color-surface-soft: var(--surface-soft);
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  /* --font-plus-jakarta-sans is provided by next/font in app/layout.tsx. */
+  --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 @utility grid-bg {

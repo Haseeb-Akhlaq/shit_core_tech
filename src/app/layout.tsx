@@ -1,0 +1,39 @@
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans } from "next/font/google";
+import { type ReactNode } from "react";
+
+import { Providers } from "./providers";
+import "./globals.css";
+
+// Self-hosted by Next at build time — replaces the Google Fonts <link> and its
+// preconnects, so there is no render-blocking request and no layout shift.
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
+  variable: "--font-plus-jakarta-sans",
+});
+
+export const metadata: Metadata = {
+  title: "Core AI Advisers — Revenue Systems, Implemented Right",
+  description:
+    "Core AI Advisers helps growing teams replace spreadsheets and manual work with CRM, automation, and integration systems that create visibility, speed, and control.",
+  openGraph: { type: "website" },
+  twitter: { card: "summary_large_image" },
+  icons: { icon: [{ url: "/favicon.png", type: "image/png" }] },
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: ReactNode }) {
+  return (
+    <html lang="en" className={plusJakartaSans.variable}>
+      <body>
+        <Providers>{children}</Providers>
+      </body>
+    </html>
+  );
+}

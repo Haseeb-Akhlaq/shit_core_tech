@@ -1,5 +1,7 @@
+import Image from "next/image";
+
 import { Button } from "@/components/ui/button";
-import logoUrl from "@/assets/core-ai-advisers-logo.png";
+import logo from "@/assets/shift-core-tech-logo.png";
 
 const columns = [
   {
@@ -16,14 +18,14 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-6 py-16">
         <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
           <div>
-            <img
-              src={logoUrl}
-              alt="Core AI Advisers"
+            <Image
+              src={logo}
+              alt="Shift Core Tech"
               className="h-12 w-auto object-contain object-left"
             />
             <p className="mt-4 max-w-xs text-sm text-muted-foreground">
-              Revenue systems implemented right — CRM, automation, and integrations that
-              teams actually use.
+              Revenue systems implemented right — CRM, automation, and integrations that teams
+              actually use.
             </p>
             <Button className="mt-6 rounded-md">Book a Strategy Call</Button>
             <p className="mt-8 text-xs uppercase tracking-widest text-muted-foreground">
