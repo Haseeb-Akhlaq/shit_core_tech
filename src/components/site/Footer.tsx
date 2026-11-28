@@ -1,66 +1,51 @@
 import Image from "next/image";
+import { Linkedin, Youtube } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
+import { NewsletterForm } from "@/components/site/NewsletterForm";
+import { footer } from "@/content/home";
 import logo from "@/assets/shift-core-tech-logo.png";
 
-const columns = [
-  {
-    title: "Services",
-    links: ["HubSpot Services", "AI-Tech", "Industries", "Integration"],
-  },
-  { title: "About", links: ["About Us", "Case Studies", "Blog"] },
-  { title: "Legal", links: ["Terms & Conditions", "Privacy Policy", "Contact"] },
-];
+const socialIcons = { youtube: Youtube, linkedin: Linkedin };
 
 export function Footer() {
   return (
-    <footer className="border-t border-border bg-surface-soft">
-      <div className="mx-auto max-w-7xl px-6 py-16">
-        <div className="grid gap-12 md:grid-cols-[1.4fr_repeat(3,1fr)]">
-          <div>
+    <footer className="bg-foreground text-background">
+      <div className="mx-auto max-w-[76rem] px-6 pb-8 pt-20">
+        <div className="flex flex-col gap-12 md:flex-row md:justify-between">
+          <div className="max-w-sm">
             <Image
               src={logo}
               alt="Shift Core Tech"
-              className="h-12 w-auto object-contain object-left"
+              sizes="200px"
+              className="h-10 w-auto object-contain object-left brightness-0 invert"
             />
-            <p className="mt-4 max-w-xs text-sm text-muted-foreground">
-              Revenue systems implemented right — CRM, automation, and integrations that teams
-              actually use.
-            </p>
-            <Button className="mt-6 rounded-md">Book a Strategy Call</Button>
-            <p className="mt-8 text-xs uppercase tracking-widest text-muted-foreground">
-              Official Expert Partners at:
-            </p>
-            <div className="mt-3 flex items-center gap-4 text-sm font-semibold text-muted-foreground">
-              <span>HubSpot</span>
-              <span>Make</span>
-              <span>Aircall</span>
+            <p className="mt-6 text-sm leading-relaxed text-background/55">{footer.tagline}</p>
+            <div className="mt-10 flex items-center gap-3">
+              {footer.socials.map(({ label, href, icon }) => {
+                const Icon = socialIcons[icon];
+                return (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    className="text-background/55 transition-colors hover:text-background"
+                  >
+                    <Icon className="size-4" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 
-          {columns.map((col) => (
-            <div key={col.title}>
-              <h3 className="text-sm font-semibold">{col.title}</h3>
-              <ul className="mt-4 space-y-3">
-                {col.links.map((link) => (
-                  <li key={link}>
-                    <a
-                      href="#"
-                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                    >
-                      {link}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="w-full max-w-sm">
+            <h3 className="text-lg font-medium">{footer.newsletterTitle}</h3>
+            <NewsletterForm />
+          </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-2 border-t border-border pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} Core AI Advisers. All rights reserved.</p>
-          <p>Built for growing revenue teams.</p>
-        </div>
+        <p className="mt-20 text-sm text-background/45">
+          © {new Date().getFullYear()} Shift Core Tech. All rights reserved.
+        </p>
       </div>
     </footer>
   );

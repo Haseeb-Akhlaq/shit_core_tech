@@ -1,336 +1,301 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight, ArrowUpRight, Check } from "lucide-react";
+import { type CSSProperties } from "react";
+import { ArrowUpRight, ChartNoAxesColumn, CodeXml, Compass, ListChecks } from "lucide-react";
 
-import { AuditForm } from "@/components/site/AuditForm";
-import { Header } from "@/components/site/Header";
+import { Eyebrow } from "@/components/site/Eyebrow";
 import { Footer } from "@/components/site/Footer";
+import { Header } from "@/components/site/Header";
+import { LogoMarquee } from "@/components/site/LogoMarquee";
+import { Reveal } from "@/components/site/Reveal";
+import { CaseCarousel } from "@/components/site/home/CaseCarousel";
+import { HeroStats } from "@/components/site/home/HeroStats";
+import { ProblemMarquee } from "@/components/site/home/ProblemMarquee";
 import { Button } from "@/components/ui/button";
-
-import heroStack from "@/assets/hero-stack.jpg";
-import case1 from "@/assets/case-1.jpg";
-import case2 from "@/assets/case-2.jpg";
-import case3 from "@/assets/case-3.jpg";
+import {
+  BOOK_INTRO_HREF,
+  caseStudies,
+  finalCta,
+  hero,
+  problem,
+  services,
+  trusted,
+  type ServiceIcon,
+} from "@/content/home";
+import { cn } from "@/lib/utils";
+import logo from "@/assets/shift-core-tech-logo.png";
 
 export const metadata: Metadata = {
-  title: "Core AI Advisers — Revenue Systems, Implemented Right",
-  description:
-    "CRM setup, manual work automation, and systems integration for growing teams. Live in weeks, not months.",
+  title: "Shift Core Tech · Enterprise AI Transformation",
+  description: hero.subtitle,
   openGraph: {
-    title: "Core AI Advisers — Revenue Systems, Implemented Right",
-    description:
-      "We fix broken revenue systems: implementation, automation, and integration without the mess, delays, or rework.",
+    title: "Shift Core Tech · Enterprise AI Transformation",
+    description: hero.subtitle,
     type: "website",
   },
   twitter: { card: "summary_large_image" },
 };
 
-const logos = ["Qwilr", "aircall", "HubSpot", "glean", "Claude", "CLOSEBOT"];
+const serviceIcons: Record<ServiceIcon, typeof Compass> = {
+  audit: Compass,
+  product: CodeXml,
+  project: ListChecks,
+  training: ChartNoAxesColumn,
+};
 
-const services = [
-  {
-    title: "CRM setup & repair",
-    copy: "Pipelines, ownership, follow-ups, reporting. Your CRM shows reality — and your team actually uses it.",
-    items: ["Pipeline design", "Lifecycle stages", "Owner routing", "Reporting"],
-  },
-  {
-    title: "Manual work automation",
-    copy: "Follow-ups, data entry, documents, internal answers — handled by automation and AI.",
-    items: ["Follow-up sequences", "Data enrichment", "Document generation", "AI agents"],
-  },
-  {
-    title: "Systems integration",
-    copy: "CRM, accounting, forms, AI — one connected system built to scale. No double entry. No guessing.",
-    items: ["Two-way sync", "Accounting", "Forms & web", "Custom APIs"],
-  },
-];
+const delay = (ms: number) => ({ "--delay": `${ms}ms` }) as CSSProperties;
 
-const cases = [
-  {
-    img: case1,
-    title: "Building a professional sales operation for Theatre Safe Australia",
-  },
-  { img: case2, title: "Structuring 450+ monthly leads into a sales engine" },
-  { img: case3, title: "How Roam Immigration Law built a smarter HubSpot foundation" },
-];
+function HeroBackground() {
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
+      <div className="dot-bg absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_50%_40%,black_20%,transparent_80%)]" />
+      {/* Soft diagonal light streaks */}
+      <div className="absolute -left-24 -top-40 h-[52rem] w-44 -rotate-[38deg] bg-card blur-3xl" />
+      <div className="absolute -left-4 -top-24 h-[44rem] w-16 -rotate-[38deg] bg-foreground/[0.035] blur-2xl" />
+      <div className="absolute -right-10 -top-56 h-[50rem] w-52 -rotate-[38deg] bg-card blur-3xl" />
+      <div className="absolute right-40 -top-40 h-[40rem] w-14 -rotate-[38deg] bg-foreground/[0.03] blur-2xl" />
+    </div>
+  );
+}
 
-const benefits = [
-  { title: "Systems are actually used", copy: "Simple workflows, and no unnecessary complexity." },
-  { title: "Live in weeks, not months", copy: "Fast implementation without endless planning." },
-  { title: "Full control", copy: "You know what's happening, and what needs attention." },
-  { title: "Reliable implementation", copy: "Built cleanly, and easy to maintain over time." },
-];
+// Headline words with a running index so each can be staggered on entrance.
+const titleWords = hero.titleLines.map((line, l) =>
+  line.split(" ").map((word, w) => ({
+    word,
+    index: hero.titleLines.slice(0, l).reduce((n, prev) => n + prev.split(" ").length, 0) + w,
+  })),
+);
+const accentDelay = 150 + titleWords.flat().length * 70 + 150;
 
-const stats = [
-  { value: "75+", label: "Companies implemented" },
-  { value: "95%", label: "Client satisfaction rate" },
-  { value: "8", label: "Certifications held" },
-  { value: "4 weeks", label: "Avg. go-live time" },
-];
+function Hero() {
+  return (
+    <section className="relative overflow-hidden">
+      <HeroBackground />
+      <div className="relative mx-auto max-w-[76rem] px-4 pb-20 pt-36 sm:pt-48">
+        <HeroStats />
 
-const process = [
-  {
-    step: "01",
-    title: "Audit & scope",
-    copy: "We review your current systems, identify gaps, and define exactly what needs to be fixed.",
-  },
-  {
-    step: "02",
-    title: "Build & implement",
-    copy: "We configure the CRM, automation, and integrations — using your real data and workflows.",
-  },
-  {
-    step: "03",
-    title: "Train & hand over",
-    copy: "Your team gets trained, documentation is delivered, and systems go live.",
-  },
-];
+        <div className="flex flex-col items-center text-center">
+          <a
+            href={hero.pill.href}
+            className="group inline-flex animate-blur-in items-center gap-3 rounded-md border border-border bg-card px-3.5 py-2 text-[13px] shadow-[0_1px_2px_oklch(0.4_0.03_60/0.05)] transition-colors hover:border-primary/40"
+            style={delay(0)}
+          >
+            <span>{hero.pill.text}</span>
+            <span className="h-4 w-px shrink-0 bg-border" />
+            <span className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors group-hover:text-primary">
+              <span className="hidden sm:inline">{hero.pill.cta}</span>
+              <ArrowUpRight className="size-3.5" />
+            </span>
+          </a>
+
+          <h1 className="mt-8 text-[2.4rem] font-semibold leading-[1.12] sm:text-5xl lg:text-[3.4rem]">
+            {titleWords.map((line, l) => (
+              <span key={l} className="block">
+                {line.map(({ word, index }) => (
+                  <span
+                    key={index}
+                    className="inline-block animate-blur-in"
+                    style={delay(150 + index * 70)}
+                  >
+                    {word}&nbsp;
+                  </span>
+                ))}
+                {l === titleWords.length - 1 ? (
+                  <span
+                    className="inline-block animate-blur-in text-primary"
+                    style={delay(accentDelay)}
+                  >
+                    {hero.titleAccent}
+                  </span>
+                ) : null}
+              </span>
+            ))}
+          </h1>
+
+          <p
+            className="mt-6 max-w-[27rem] animate-blur-in text-base leading-relaxed text-muted-foreground"
+            style={delay(800)}
+          >
+            {hero.subtitle}
+          </p>
+
+          <a
+            href={BOOK_INTRO_HREF}
+            className="chamfer mt-12 inline-flex animate-blur-in items-center rounded-md bg-primary px-7 py-3 text-sm font-medium text-primary-foreground shadow-[0_10px_30px_-10px_var(--primary)] transition-colors [--chamfer:12px] hover:bg-primary/90"
+            style={delay(950)}
+          >
+            {hero.cta}
+          </a>
+        </div>
+
+        <div className="mt-14 animate-blur-in" style={delay(1100)}>
+          <LogoMarquee />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Services() {
+  return (
+    <section id="services" className="scroll-mt-28">
+      <div className="mx-auto max-w-[76rem] px-4">
+        <Reveal className="px-2 pb-20 pt-16 sm:px-20">
+          <Eyebrow>{services.eyebrow}</Eyebrow>
+          <h2 className="mt-4 text-4xl font-semibold leading-[1.15] sm:text-[2.75rem]">
+            {services.titleLines[0]}
+            <br />
+            {services.titleLines[1]}
+          </h2>
+        </Reveal>
+
+        <div className="grid border-y border-border sm:grid-cols-[5rem_1fr_5rem]">
+          <div className="hatch-bg hidden sm:block" />
+          <div className="sm:border-x sm:border-border">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4">
+              {services.items.map((item, i) => {
+                const Icon = serviceIcons[item.icon];
+                return (
+                  <Reveal
+                    key={item.title}
+                    delay={i * 90}
+                    className={cn(
+                      "border-border px-6 pb-9 pt-8 transition-colors hover:bg-card",
+                      i > 0 && "border-t sm:border-t-0",
+                      i % 2 === 1 && "sm:border-l",
+                      i >= 2 && "sm:border-t lg:border-t-0",
+                      i === 2 && "lg:border-l",
+                    )}
+                  >
+                    <Icon className="size-7 text-primary" strokeWidth={1.5} />
+                    <h3 className="mt-9 text-[15px] font-semibold tracking-normal">{item.title}</h3>
+                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                      {item.copy}
+                    </p>
+                  </Reveal>
+                );
+              })}
+            </div>
+
+            <div className="border-t border-border px-6 py-16 text-center">
+              <Reveal>
+                <p className="text-lg text-foreground/80">{trusted.title}</p>
+              </Reveal>
+              <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+                {trusted.clients.map((client, i) => (
+                  <Reveal
+                    key={client}
+                    delay={(i % 5) * 70}
+                    className="flex min-h-12 items-center justify-center font-mono text-[11px] uppercase leading-relaxed tracking-wider text-muted-foreground transition-colors hover:text-foreground"
+                  >
+                    {client}
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="hatch-bg hidden sm:block" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Problem() {
+  return (
+    <section id="problem" className="scroll-mt-28 overflow-hidden">
+      <div className="relative mx-auto max-w-[76rem] px-4 pb-28 pt-24">
+        {/* Frame side rules that fade out downwards */}
+        <div className="absolute left-4 top-0 h-48 w-px bg-linear-to-b from-border to-transparent" />
+        <div className="absolute right-4 top-0 h-48 w-px bg-linear-to-b from-border to-transparent" />
+
+        <Reveal className="text-center">
+          <Eyebrow>{problem.eyebrow}</Eyebrow>
+          <h2 className="mt-5 text-4xl font-semibold sm:text-5xl">{problem.title}</h2>
+          <p className="mx-auto mt-6 max-w-sm leading-relaxed text-muted-foreground">
+            {problem.subtitle}
+          </p>
+        </Reveal>
+
+        <Reveal delay={150} className="mt-16">
+          <ProblemMarquee rows={problem.rows} />
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
+function CaseStudies() {
+  return (
+    <section id="case" className="scroll-mt-28">
+      <Reveal>
+        <CaseCarousel items={caseStudies} />
+      </Reveal>
+    </section>
+  );
+}
+
+function FinalCta() {
+  return (
+    <section id="contact" className="scroll-mt-28 px-4 py-24 sm:py-28">
+      <Reveal className="mx-auto max-w-[66rem]">
+        <div
+          className="chamfer relative overflow-hidden rounded-lg text-primary-foreground [--chamfer:44px]"
+          style={{
+            background:
+              "linear-gradient(to bottom, oklch(0.2 0.04 40) 0%, oklch(0.36 0.1 38) 55%, var(--primary) 100%)",
+          }}
+        >
+          {/* Faint grid floor under the glowing mark */}
+          <div
+            aria-hidden
+            className="absolute inset-y-0 right-0 hidden w-1/2 opacity-25 [background-image:linear-gradient(to_right,oklch(1_0_0/0.25)_1px,transparent_1px),linear-gradient(to_bottom,oklch(1_0_0/0.25)_1px,transparent_1px)] [background-size:36px_36px] [mask-image:radial-gradient(ellipse_at_center,black,transparent_70%)] lg:block"
+          />
+
+          <div className="relative grid gap-12 p-8 sm:p-12 lg:grid-cols-[1fr_auto] lg:items-center">
+            <div className="flex flex-col">
+              <h2 className="text-3xl font-medium leading-tight sm:text-[2.15rem]">
+                {finalCta.titleLines[0]}
+                <br className="hidden sm:block" /> {finalCta.titleLines[1]}
+              </h2>
+              <p className="mt-4 max-w-md text-sm leading-relaxed text-primary-foreground/75">
+                {finalCta.copy}
+              </p>
+              <Button
+                asChild
+                size="lg"
+                className="mt-14 self-start border border-primary-foreground/25 px-5"
+              >
+                <a href={BOOK_INTRO_HREF}>Book an Intro</a>
+              </Button>
+            </div>
+
+            <div className="flex justify-center lg:pr-6">
+              <Image
+                src={logo}
+                alt=""
+                sizes="320px"
+                className="h-14 w-auto opacity-95 [filter:brightness(0)_invert(1)_drop-shadow(0_0_6px_var(--primary))_drop-shadow(0_0_22px_var(--primary))] sm:h-16"
+              />
+            </div>
+          </div>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
 
 export default function Home() {
   return (
     <div className="min-h-screen bg-background text-foreground">
       <Header />
-
       <main>
-        {/* Hero */}
-        <section className="relative overflow-hidden border-b border-border">
-          <div className="pointer-events-none absolute inset-0 grid-bg opacity-60" />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-6 py-20 lg:grid-cols-2 lg:py-28">
-            <div>
-              <p className="text-sm text-muted-foreground">Trusted by companies worldwide</p>
-              <h1 className="mt-5 text-5xl font-semibold leading-[1.05] sm:text-6xl">
-                Revenue systems.
-                <br />
-                <span className="text-primary">Implemented right.</span>
-              </h1>
-              <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground">
-                We help growing teams replace spreadsheets, manual work, and siloed tools with
-                systems that create visibility, speed, and control.
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Button size="lg" className="rounded-md">
-                  Book a Strategy Call
-                </Button>
-                <Button size="lg" variant="secondary" className="rounded-md">
-                  Free systems audit
-                </Button>
-              </div>
-            </div>
-            <div className="relative">
-              <Image
-                src={heroStack}
-                alt="Exploded view of layered revenue system components"
-                priority
-                sizes="(min-width: 1024px) 576px, 100vw"
-                className="h-auto w-full max-w-xl mix-blend-multiply"
-              />
-            </div>
-          </div>
-
-          {/* Logo strip */}
-          <div className="relative mx-auto max-w-7xl border-t border-border px-6">
-            <div className="grid grid-cols-2 divide-x divide-border sm:grid-cols-3 lg:grid-cols-6">
-              {logos.map((logo) => (
-                <div
-                  key={logo}
-                  className="flex h-20 items-center justify-center text-lg font-semibold text-muted-foreground/60"
-                >
-                  {logo}
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Audit form */}
-        <section className="relative overflow-hidden border-b border-border bg-surface-soft">
-          <div className="pointer-events-none absolute inset-0 grid-bg opacity-50" />
-          <div className="relative mx-auto max-w-3xl px-6 py-24 text-center">
-            <h2 className="text-4xl font-semibold sm:text-5xl">
-              Get a free <span className="text-primary">system audit</span>
-            </h2>
-            <AuditForm />
-          </div>
-        </section>
-
-        {/* Services */}
-        <section className="border-b border-border">
-          <div className="mx-auto max-w-7xl px-6 py-24">
-            <p className="text-sm uppercase tracking-widest text-primary">Services</p>
-            <h2 className="mt-4 max-w-2xl text-4xl font-semibold sm:text-5xl">
-              We fix broken revenue systems.
-            </h2>
-            <p className="mt-4 max-w-lg text-muted-foreground">
-              Implementation, automation, and integration — without the mess, delays, or rework.
-            </p>
-
-            <div className="mt-14 grid gap-6 lg:grid-cols-3">
-              {services.map((s) => (
-                <article
-                  key={s.title}
-                  className="flex flex-col rounded-xl border border-border bg-card p-8 transition-shadow hover:shadow-[0_20px_50px_-30px_oklch(0.4_0.08_50/0.5)]"
-                >
-                  <div className="mb-8 grid gap-2 rounded-lg bg-surface-soft p-5">
-                    {s.items.map((item) => (
-                      <div
-                        key={item}
-                        className="flex items-center gap-2 rounded-md bg-card px-3 py-2 text-sm text-muted-foreground shadow-sm"
-                      >
-                        <Check className="size-3.5 text-primary" />
-                        {item}
-                      </div>
-                    ))}
-                  </div>
-                  <h3 className="text-xl font-semibold">{s.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{s.copy}</p>
-                </article>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Case studies */}
-        <section className="border-b border-border bg-surface-soft">
-          <div className="mx-auto max-w-7xl px-6 py-24">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <div>
-                <p className="text-sm uppercase tracking-widest text-primary">Case Studies</p>
-                <h2 className="mt-4 max-w-xl text-4xl font-semibold sm:text-5xl">
-                  45+ ambitious companies became efficient
-                </h2>
-              </div>
-              <a
-                href="#"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline"
-              >
-                Read all case studies <ArrowRight className="size-4" />
-              </a>
-            </div>
-            <p className="mt-4 max-w-xl text-muted-foreground">
-              We implemented systems that teams actually use — with measurable impact on revenue and
-              time.
-            </p>
-
-            <div className="mt-14 grid gap-6 md:grid-cols-3">
-              {cases.map((c) => (
-                <a
-                  key={c.title}
-                  href="#"
-                  className="group overflow-hidden rounded-xl border border-border bg-card"
-                >
-                  <div className="relative aspect-[7/6] w-full">
-                    <Image
-                      src={c.img}
-                      alt={c.title}
-                      fill
-                      sizes="(min-width: 768px) 33vw, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <h3 className="text-base font-semibold leading-snug">{c.title}</h3>
-                    <span className="mt-4 inline-flex items-center gap-1.5 text-sm text-primary">
-                      Read company&apos;s story
-                      <ArrowUpRight className="size-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                    </span>
-                  </div>
-                </a>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Benefits + stats */}
-        <section className="border-b border-border">
-          <div className="mx-auto max-w-7xl px-6 py-24">
-            <p className="text-sm uppercase tracking-widest text-primary">Benefits</p>
-            <h2 className="mt-4 max-w-2xl text-3xl font-semibold sm:text-4xl">
-              What happens when your systems are implemented properly
-            </h2>
-            <p className="mt-4 max-w-lg text-muted-foreground">
-              Clear ownership, less manual work, and systems that don&apos;t fall apart as you grow.
-            </p>
-
-            <div className="mt-14 grid gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
-              {benefits.map((b) => (
-                <div key={b.title} className="bg-card p-8">
-                  <h3 className="text-base font-semibold">{b.title}</h3>
-                  <p className="mt-2 text-sm text-muted-foreground">{b.copy}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="mt-10 grid gap-8 rounded-xl bg-surface-soft p-10 sm:grid-cols-2 lg:grid-cols-4">
-              {stats.map((s) => (
-                <div key={s.label}>
-                  <p className="text-4xl font-semibold text-primary">{s.value}</p>
-                  <p className="mt-2 text-sm text-muted-foreground">{s.label}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Process */}
-        <section className="border-b border-border bg-surface-soft">
-          <div className="mx-auto max-w-7xl px-6 py-24">
-            <p className="text-sm uppercase tracking-widest text-primary">Process</p>
-            <h2 className="mt-4 text-4xl font-semibold sm:text-5xl">How it works</h2>
-            <p className="mt-4 text-muted-foreground">A simple process, built to ship.</p>
-
-            <div className="mt-14 grid gap-6 md:grid-cols-3">
-              {process.map((p) => (
-                <div key={p.step} className="rounded-xl border border-border bg-card p-8">
-                  <span className="text-sm font-semibold text-primary">{p.step}</span>
-                  <h3 className="mt-4 text-xl font-semibold">{p.title}</h3>
-                  <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{p.copy}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-
-        {/* Testimonial */}
-        <section className="border-b border-border">
-          <div className="mx-auto max-w-4xl px-6 py-24 text-center">
-            <blockquote className="text-xl font-medium leading-relaxed sm:text-2xl">
-              &ldquo;What stood out about Core AI Advisers was that they understood immigration law
-              isn&apos;t like other industries. They didn&apos;t just configure HubSpot — they built
-              something that reflects how our sales process actually works.&rdquo;
-            </blockquote>
-            <p className="mt-8 font-semibold">Rebecca Spoor</p>
-            <p className="text-sm text-muted-foreground">
-              Head of Sales &amp; Partnerships, Roam Immigration Law
-            </p>
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="relative overflow-hidden">
-          <div className="pointer-events-none absolute inset-0 grid-bg opacity-50" />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-10 px-6 py-24 lg:grid-cols-2">
-            <div>
-              <p className="text-sm uppercase tracking-widest text-primary">Contact</p>
-              <h2 className="mt-4 text-4xl font-semibold sm:text-5xl">
-                Ready to fix your systems?
-              </h2>
-              <p className="mt-4 max-w-md text-muted-foreground">
-                Book a call and we&apos;ll review your setup, gaps, and next steps.
-              </p>
-              <Button size="lg" className="mt-8 rounded-md">
-                Book a Strategy Call
-              </Button>
-            </div>
-            <Image
-              src={heroStack}
-              alt="Layered system components"
-              sizes="(min-width: 1024px) 448px, 100vw"
-              className="h-auto w-full max-w-md justify-self-end mix-blend-multiply"
-            />
-          </div>
-        </section>
+        <Hero />
+        <Services />
+        <Problem />
+        <CaseStudies />
+        <FinalCta />
       </main>
-
       <Footer />
     </div>
   );

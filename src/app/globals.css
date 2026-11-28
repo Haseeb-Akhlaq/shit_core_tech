@@ -98,8 +98,8 @@
   --sidebar-ring: oklch(0.704 0.04 256.788);
   --surface-soft: oklch(0.968 0.009 82);
   --grid-line: oklch(0.9 0.012 80 / 55%);
+  --dot: oklch(0.22 0.01 60 / 8%);
 }
-
 
 .dark {
   --background: oklch(0.129 0.042 264.695);
@@ -151,6 +151,121 @@
   --color-surface-soft: var(--surface-soft);
   /* --font-plus-jakarta-sans is provided by next/font in app/layout.tsx. */
   --font-sans: var(--font-plus-jakarta-sans), ui-sans-serif, system-ui, sans-serif;
+  /* --font-ibm-plex-mono is provided by next/font in app/layout.tsx (eyebrow labels). */
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* Duration is overridable per element via --marquee-duration. */
+@utility animate-marquee {
+  animation: marquee var(--marquee-duration, 80s) linear infinite;
+}
+
+@utility animate-marquee-reverse {
+  animation: marquee-reverse var(--marquee-duration, 80s) linear infinite;
+}
+
+/* Word-by-word hero entrance: fade + de-blur + rise. Stagger with --delay. */
+@keyframes blur-in {
+  from {
+    opacity: 0;
+    filter: blur(10px);
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+@utility animate-blur-in {
+  animation: blur-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--delay, 0ms);
+}
+
+/* Gentle bob for the floating hero stat cards; --tilt keeps each card's angle. */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--tilt, 0deg));
+  }
+  50% {
+    transform: translateY(-10px) rotate(calc(var(--tilt, 0deg) + 1.2deg));
+  }
+}
+
+@utility animate-float {
+  animation: float var(--float-duration, 7s) ease-in-out infinite;
+  animation-delay: var(--float-delay, 0s);
+}
+
+/* Cut top-right corner used on cards, buttons and the CTA banner. */
+@utility chamfer {
+  clip-path: polygon(
+    0 0,
+    calc(100% - var(--chamfer, 14px)) 0,
+    100% var(--chamfer, 14px),
+    100% 100%,
+    0 100%
+  );
+}
+
+@utility dot-bg {
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+@utility hatch-bg {
+  background-image: repeating-linear-gradient(135deg, var(--grid-line) 0 1px, transparent 1px 9px);
+}
+
+/* Scroll reveal (see components/site/Reveal.tsx). Gated on scripting so content
+   stays visible if JS never runs. */
+@media (scripting: enabled) {
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+      transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+    transition-delay: var(--delay, 0ms);
+  }
+  [data-reveal="shown"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+  .animate-blur-in,
+  .animate-float,
+  .animate-marquee,
+  .animate-marquee-reverse {
+    animation: none !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 @utility grid-bg {
@@ -165,11 +280,16 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 {
+  h1,
+  h2,
+  h3 {
     letter-spacing: -0.03em;
   }
 }

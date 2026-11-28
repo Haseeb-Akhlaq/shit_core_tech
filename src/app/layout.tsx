@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { type ReactNode } from "react";
 
 import { Providers } from "./providers";
@@ -14,10 +14,18 @@ const plusJakartaSans = Plus_Jakarta_Sans({
   variable: "--font-plus-jakarta-sans",
 });
 
+// Monospace accent for the small uppercase section labels ("SERVICES", "THE PROBLEM").
+const ibmPlexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  variable: "--font-ibm-plex-mono",
+});
+
 export const metadata: Metadata = {
-  title: "Core AI Advisers — Revenue Systems, Implemented Right",
+  title: "Shift Core Tech · Enterprise AI Transformation",
   description:
-    "Core AI Advisers helps growing teams replace spreadsheets and manual work with CRM, automation, and integration systems that create visibility, speed, and control.",
+    "We help businesses adopt artificial intelligence with measurable results, from strategy to deployment.",
   openGraph: { type: "website" },
   twitter: { card: "summary_large_image" },
   icons: { icon: [{ url: "/favicon.png", type: "image/png" }] },
@@ -30,7 +38,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className={plusJakartaSans.variable}>
+    <html lang="en" className={`${plusJakartaSans.variable} ${ibmPlexMono.variable}`}>
       <body>
         <Providers>{children}</Providers>
       </body>
