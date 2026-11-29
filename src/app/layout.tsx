@@ -7,9 +7,10 @@ import "./globals.css";
 
 // Self-hosted by Next at build time — replaces the Google Fonts <link> and its
 // preconnects, so there is no render-blocking request and no layout shift.
+// Variable font: leave `weight` unset so one file covers every weight (200–800).
+// Listing weights here breaks the Turbopack production build.
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
   variable: "--font-plus-jakarta-sans",
 });
