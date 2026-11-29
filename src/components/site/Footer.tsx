@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { Linkedin, Youtube } from "lucide-react";
 
-import { NewsletterForm } from "@/components/site/NewsletterForm";
 import { footer } from "@/content/home";
 import logo from "@/assets/shift-core-tech-logo.png";
 
@@ -36,15 +35,10 @@ export function Footer() {
               })}
             </div>
           </div>
-
-          <div className="w-full max-w-sm">
-            <h3 className="text-lg font-medium">{footer.newsletterTitle}</h3>
-            <NewsletterForm />
-          </div>
         </div>
 
         <p className="mt-20 text-sm text-background/45">
-          © {new Date().getFullYear()} Shift Core Tech. All rights reserved.
+          © {new Date().getFullYear()} Shift Core Tech · {footer.address}
         </p>
       </div>
     </footer>

@@ -1,26 +1,25 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { type CSSProperties } from "react";
-import { ArrowUpRight, ChartNoAxesColumn, CodeXml, Compass, ListChecks } from "lucide-react";
+import { ChartNoAxesColumn, CodeXml, Compass, Linkedin, ListChecks } from "lucide-react";
 
 import { Eyebrow } from "@/components/site/Eyebrow";
 import { Footer } from "@/components/site/Footer";
 import { Header } from "@/components/site/Header";
 import { LogoMarquee } from "@/components/site/LogoMarquee";
 import { Reveal } from "@/components/site/Reveal";
-import { CaseCarousel } from "@/components/site/home/CaseCarousel";
 import { HeroStats } from "@/components/site/home/HeroStats";
 import { ProblemMarquee } from "@/components/site/home/ProblemMarquee";
 import { Button } from "@/components/ui/button";
 import {
   BOOK_INTRO_HREF,
-  caseStudies,
   finalCta,
   hero,
   problem,
   services,
-  trusted,
+  team,
   type ServiceIcon,
+  type TeamMember,
 } from "@/content/home";
 import { cn } from "@/lib/utils";
 import logo from "@/assets/shift-core-tech-logo.png";
@@ -75,20 +74,7 @@ function Hero() {
         <HeroStats />
 
         <div className="flex flex-col items-center text-center">
-          <a
-            href={hero.pill.href}
-            className="group inline-flex animate-blur-in items-center gap-3 rounded-md border border-border bg-card px-3.5 py-2 text-[13px] shadow-[0_1px_2px_oklch(0.4_0.03_60/0.05)] transition-colors hover:border-primary/40"
-            style={delay(0)}
-          >
-            <span>{hero.pill.text}</span>
-            <span className="h-4 w-px shrink-0 bg-border" />
-            <span className="inline-flex items-center gap-1.5 text-muted-foreground transition-colors group-hover:text-primary">
-              <span className="hidden sm:inline">{hero.pill.cta}</span>
-              <ArrowUpRight className="size-3.5" />
-            </span>
-          </a>
-
-          <h1 className="mt-8 text-[2.4rem] font-semibold leading-[1.12] sm:text-5xl lg:text-[3.4rem]">
+          <h1 className="text-[2.4rem] font-semibold leading-[1.12] sm:text-5xl lg:text-[3.4rem]">
             {titleWords.map((line, l) => (
               <span key={l} className="block">
                 {line.map(({ word, index }) => (
@@ -176,23 +162,6 @@ function Services() {
                 );
               })}
             </div>
-
-            <div className="border-t border-border px-6 py-16 text-center">
-              <Reveal>
-                <p className="text-lg text-foreground/80">{trusted.title}</p>
-              </Reveal>
-              <div className="mx-auto mt-10 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
-                {trusted.clients.map((client, i) => (
-                  <Reveal
-                    key={client}
-                    delay={(i % 5) * 70}
-                    className="flex min-h-12 items-center justify-center font-mono text-[11px] uppercase leading-relaxed tracking-wider text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {client}
-                  </Reveal>
-                ))}
-              </div>
-            </div>
           </div>
           <div className="hatch-bg hidden sm:block" />
         </div>
@@ -225,12 +194,84 @@ function Problem() {
   );
 }
 
-function CaseStudies() {
+const initials = (name: string) =>
+  name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase())
+    .join("");
+
+function TeamCard({ member }: { member: TeamMember }) {
   return (
-    <section id="case" className="scroll-mt-28">
-      <Reveal>
-        <CaseCarousel items={caseStudies} />
-      </Reveal>
+    <article className="group overflow-hidden rounded-lg border border-border bg-card transition-colors hover:border-primary/40">
+      <div className="relative aspect-[4/5] overflow-hidden bg-muted">
+        {member.photo ? (
+          <Image
+            src={member.photo}
+            alt={member.name}
+            fill
+            sizes="(min-width: 1024px) 360px, (min-width: 640px) 50vw, 100vw"
+            className="object-cover grayscale transition-[filter,transform] duration-500 group-hover:scale-[1.03] group-hover:grayscale-0"
+          />
+        ) : (
+          <div aria-hidden className="dot-bg absolute inset-0 grid place-items-center">
+            <span className="font-mono text-5xl tracking-[0.08em] text-muted-foreground/60">
+              {initials(member.name)}
+            </span>
+          </div>
+        )}
+      </div>
+
+      <div className="flex items-start justify-between gap-4 p-6">
+        <div>
+          <h3 className="text-lg font-semibold tracking-normal">{member.name}</h3>
+          <p className="mt-1.5 font-mono text-xs uppercase tracking-[0.08em] text-primary">
+            {member.role}
+          </p>
+          {member.bio && (
+            <p className="mt-4 text-sm leading-relaxed text-muted-foreground">{member.bio}</p>
+          )}
+        </div>
+        {member.linkedin && (
+          <a
+            href={member.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${member.name} on LinkedIn`}
+            className="shrink-0 text-muted-foreground transition-colors hover:text-primary"
+          >
+            <Linkedin className="size-4" />
+          </a>
+        )}
+      </div>
+    </article>
+  );
+}
+
+function Team() {
+  return (
+    <section id="team" className="scroll-mt-28">
+      <div className="mx-auto max-w-[76rem] px-4 pb-28">
+        <Reveal className="text-center">
+          <Eyebrow>{team.eyebrow}</Eyebrow>
+          <h2 className="mt-5 text-4xl font-semibold sm:text-5xl">{team.title}</h2>
+          <p className="mx-auto mt-6 max-w-sm leading-relaxed text-muted-foreground">
+            {team.subtitle}
+          </p>
+        </Reveal>
+
+        <div className="mx-auto mt-16 flex max-w-[66rem] flex-wrap justify-center gap-6">
+          {team.members.map((member, i) => (
+            <Reveal
+              key={member.name}
+              delay={(i % 3) * 90}
+              className="w-full sm:w-[calc(50%-0.75rem)] lg:w-[calc((100%-3rem)/3)]"
+            >
+              <TeamCard member={member} />
+            </Reveal>
+          ))}
+        </div>
+      </div>
     </section>
   );
 }
@@ -293,7 +334,7 @@ export default function Home() {
         <Hero />
         <Services />
         <Problem />
-        <CaseStudies />
+        <Team />
         <FinalCta />
       </main>
       <Footer />

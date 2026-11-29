@@ -1,15 +1,10 @@
 // All home-page copy lives here so it can be edited without touching layout code.
 //
-// NOTE: the stats, case studies and client descriptions below were copied from
-// monkgroup.ai as requested. They describe Monk Group's results and clients —
-// replace them with Shift Core Tech's own numbers before the site goes live.
+// NOTE: the hero stats below were copied from monkgroup.ai as requested. They
+// describe Monk Group's results — replace them with Shift Core Tech's own
+// numbers before the site goes live.
 
 import type { StaticImageData } from "next/image";
-
-import case1 from "@/assets/case-1.jpg";
-import case2 from "@/assets/case-2.jpg";
-import case3 from "@/assets/case-3.jpg";
-import heroStack from "@/assets/hero-stack.jpg";
 
 /** Every "Book an Intro" button points here. Swap for the booking page/Calendly link later. */
 export const BOOK_INTRO_HREF = "#contact";
@@ -17,11 +12,10 @@ export const BOOK_INTRO_HREF = "#contact";
 export const nav = [
   { label: "Services", href: "#services" },
   { label: "Problem", href: "#problem" },
-  { label: "Case Studies", href: "#case" },
+  { label: "Team", href: "#team" },
 ];
 
 export const hero = {
-  pill: { text: "How we saved $312,120 annually with AI?", cta: "View Case", href: "#case" },
   titleLines: ["AI Transformation that", "Delivers Measurable"],
   titleAccent: "ROI",
   subtitle:
@@ -101,22 +95,6 @@ export const services = {
   ],
 };
 
-export const trusted = {
-  title: "Trusted by 100+ companies around the world",
-  clients: [
-    "#1 Energy provider in Türkiye",
-    "Türkiye’s top women’s fashion brand for 40+ years",
-    "#1 Parkour business in Saudi Arabia",
-    "South Africa's leading natural supplement provider",
-    "America’s #1 partner in higher education",
-    "Award-winning #1 dental group, 20+ branches, 3M+ patients treated",
-    "25+ years of award-winning exhibition manufacturing",
-    "One of Türkiye's biggest insurance brokerage firms",
-    "Leading Lloyd's insurance broker, 15+ countries",
-    "#1 in Estonia for custom software development",
-  ],
-};
-
 export const problem = {
   eyebrow: "The Problem",
   title: "Hidden Barriers of AI Success",
@@ -144,40 +122,36 @@ export type CaseStudy = {
   images: { src: StaticImageData; alt: string }[];
 };
 
-const gallery = [
-  { src: case1, alt: "CRM analytics dashboard" },
-  { src: heroStack, alt: "Layered system architecture" },
-  { src: case2, alt: "Automation workflow overview" },
-  { src: case3, alt: "Integrated reporting view" },
-];
-
-const rotate = <T>(arr: T[], n: number) => [...arr.slice(n), ...arr.slice(0, n)];
-
-export const caseStudies: CaseStudy[] = [
-  {
-    tag: "Energy",
-    titleLines: ["$312,120 Saved", "Annually for EnerjiSA"],
-    copyLines: ["Better investment strategies with", "AI powered analysis and reporting."],
-    images: gallery,
-  },
-  {
-    tag: "Insurance",
-    titleLines: ["1,280 Wasted Hours", "Uncovered per Month"],
-    copyLines: ["Hidden costs identified in just 28 days with", "AI Audit for Insurance Brokers"],
-    images: rotate(gallery, 1),
-  },
-  {
-    tag: "Healthcare",
-    titleLines: ["88+ New Patient Bookings", "in a Single Month"],
-    copyLines: [
-      "24/7 instant responses boosted customer satisfaction and fueled",
-      "consistent month-over-month growth in reservations.",
-    ],
-    images: rotate(gallery, 2),
-  },
-];
+// Case studies are hidden for now. Add entries here and render <CaseCarousel> in
+// src/app/page.tsx to bring the section back.
 
 export const caseCta = "Learn how we can do the same for you →";
+
+export type TeamMember = {
+  name: string;
+  role: string;
+  bio?: string;
+  /** Portrait photo, ideally 4:5 (e.g. 800×1000). Put it in src/assets/team/ and import it above. Without one, the card shows the person's initials. */
+  photo?: StaticImageData;
+  linkedin?: string;
+};
+
+export const team: {
+  eyebrow: string;
+  title: string;
+  subtitle: string;
+  members: TeamMember[];
+} = {
+  eyebrow: "The Team",
+  title: "Meet the Team",
+  subtitle: "The people behind your AI transformation, from the first audit to deployment.",
+  // Optional per person: bio, photo (import from src/assets/team/) and linkedin URL.
+  members: [
+    { name: "Haseeb Akhlaq", role: "AI Transformation Partner" },
+    { name: "Luke Hardy", role: "AI Transformation Partner" },
+    { name: "Harry Mishon", role: "AI Transformation Partner" },
+  ],
+};
 
 export const finalCta = {
   titleLines: ["Start Your Transformation with", "our 28-Days AI Audit!"],
@@ -187,7 +161,7 @@ export const finalCta = {
 export const footer = {
   tagline:
     "We help businesses adopt artificial intelligence with measurable results, from strategy to deployment.",
-  newsletterTitle: "Subscribe for our newsletter",
+  address: "Gordon Mews, Unit 2 Gordon Rd, Brighton and Hove, Brighton BN41 1HU",
   // Replace "#" with Shift Core Tech's real profiles.
   socials: [
     { label: "YouTube", href: "#", icon: "youtube" as const },
